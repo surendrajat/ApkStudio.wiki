@@ -42,4 +42,4 @@ This page will provide a common instruction-set along with screenshots to help y
 
     ![Screenshot #8](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/8.png)
 
-**Copied from [Original apkstudio wiki](https://github.com/surendrajat/apkstudio/wiki)**
+**Copied from [Original apkstudio wiki](https://github.com/vaibhavpandeyvpz/apkstudio/wiki)**
