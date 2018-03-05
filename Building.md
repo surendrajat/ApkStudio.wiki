@@ -1,24 +1,39 @@
-This page will provide a common instruction-set along with screenshots to help you build **APK Studio** from source code. These steps & screenshots were recorded on **KDE** *Linux* distribution. However, not much of these will differ for any other [Qt](http://doc.qt.io/qt-5/supported-platforms.html) supported platform.
+# Building APK Studio from source
+>This page will provide a common instruction-set along with screenshots to help you build **APK Studio** from source code. These steps & screenshots were recorded on **KDE** *Linux* distribution. However, not much of these will differ for any other [Qt](http://doc.qt.io/qt-5/supported-platforms.html) supported platform.
+ ### Building (Linux)
+- Make sure you have **GCC 4.6+**, **QT 5.2+**
+	```shell
+	sudo apt-get install qt5-default qt4-linguist-tools qt5-qmake qttools5-dev build-essential
+	```
+- Run below commands in a writable directory
+	```bash
+	git clone https://github.com/surendrajat/apkstudio.git
+	cd apkstudio
+	lrelease res/lang/en.ts
+	qmake apkstudio.pro CONFIG+=release
+	# {IF} On KDE 5.x
+	export CXXFLAGS="$CXXFLAGS -DNO_NATIVE_DIALOG"
+	# {/IF}
+	make
+	```
+- If build was successful you will find `apkstudio` executable in same directory. You can run it using `./apkstudio`
+### Building with Qt Creator
+1. First off, if you do not have Qt 5 installed, download it from [here](http://www.qt.io/download-open-source/#section-2) and then **Install** it.
 
-1. First off if you do not have Qt 5 installed on your PC, let's go download it from [here](http://www.qt.io/download-open-source/#section-2) and then **Install** it.
-
-2. Clone the source code from [Github](https://github.com/surendrajat/apkstudio) repository as follows:
+2. [Download](https://github.com/Surendrajat/ApkStudio/archive/master.zip) or Clone the source code from [Github](https://github.com/surendrajat/apkstudio) repository as follows:
    ```shell
    git clone https://github.com/surendrajat/apkstudio
-   cd apkstudio
-   # You may want to build a release, instead of development master
-   git checkout -b test-branch
    ```
 
 3. Fire up **Qt Creator** and click on **Open Project** as shown below.
 
    ![Screenshot #1](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/1.png)
 
-4. Navigate to the directory where you cloned [APK Studio](https://github.com/surendrajat/apkstudio) and select **apkstudio.pro** file.
+4. Navigate to the directory where you cloned or extracted [APK Studio](https://github.com/surendrajat/apkstudio) source and select **apkstudio.pro** file.
 
    ![Screenshot #2](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/2.png)
 
-5. You can select your **Toolchain** (Kits) or leave them default. Change you build output folder (if needed) and click **Configure**.
+5. You can select your **Toolchain** (Kits) or leave them default. Change your build output folder (if needed) and click **Configure Project**.
 
    ![Screenshot #3](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/3.png)
 
@@ -34,11 +49,11 @@ This page will provide a common instruction-set along with screenshots to help y
 
    ![Screenshot #6](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/6.png)
 
-9. Wait for the compilation to complete. It will take 1-2 minutes on most PCs.
+9. Wait for the compilation to complete.
 
    ![Screenshot #7](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/7.png)
 
-10. Click on **Run** from the *bottom*-*left* of the **Qt Creator** and [APK Studio](https://github.com/surendrajat/apkstudio) should launch now.
+10. Click on **Run** from the *bottom*-*left* of the **Qt Creator** and **APK Studio** should launch now.
 
     ![Screenshot #8](https://github.com/surendrajat/apkstudio/raw/master/external/wiki/building/8.png)
 
